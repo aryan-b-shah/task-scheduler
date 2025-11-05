@@ -1,0 +1,83 @@
+{
+  "dashboard": {
+    "title": "Task Scheduler Overview",
+    "tags": ["task-scheduler", "fastapi", "celery"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Jobs Created",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(jobs_created_total[5m])",
+            "legendFormat": "{{type}} - Priority {{priority}}"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Jobs Completed",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(jobs_completed_total[5m])",
+            "legendFormat": "{{type}} - {{status}}"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Job Duration",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, job_duration_seconds_bucket)",
+            "legendFormat": "P95 - {{type}}"
+          },
+          {
+            "expr": "histogram_quantile(0.50, job_duration_seconds_bucket)",
+            "legendFormat": "P50 - {{type}}"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "API Request Duration",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, api_request_duration_seconds_bucket)",
+            "legendFormat": "P95 - {{endpoint}}"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Job Retries",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(job_retries_total[5m])",
+            "legendFormat": "{{type}}"
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "title": "API Requests",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(api_requests_total[5m])",
+            "legendFormat": "{{method}} {{endpoint}} - {{status}}"
+          }
+        ]
+      }
+    ],
+    "refresh": "10s",
+    "schemaVersion": 16,
+    "version": 1
+  }
+}
+
